@@ -22,7 +22,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-spadesys}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spadesys}
       POSTGRES_DB: ${POSTGRES_DB:-spadesys}
-    ports: ["${POSTGRES_PORT:-5432}:5432"]
+    ports: ["127.0.0.1:${POSTGRES_PORT:-5432}:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-spadesys} -d ${POSTGRES_DB:-spadesys}"]
@@ -39,8 +39,8 @@ services:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY:-spadesys}
       MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY:-spadesys-secret}
     ports:
-      - "${MINIO_PORT:-9000}:9000"
-      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+      - "127.0.0.1:${MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${MINIO_CONSOLE_PORT:-9001}:9001"
     volumes: [miniodata:/data]
     healthcheck:
       test: ["CMD-SHELL", "curl -fs http://localhost:9000/minio/health/live || exit 1"]
@@ -58,7 +58,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-spadesys}
       POSTGRES_DB: ${POSTGRES_DB:-spadesys}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-spadesys}
-    ports: ["${API_PORT:-8000}:8000"]
+    ports: ["127.0.0.1:${API_PORT:-8000}:8000"]
     volumes:
       - ./api:/app
       - ./data:/data
@@ -85,7 +85,7 @@ services:
       VITE_API_PROXY: http://api:8000
       VITE_CLOUDBEAVER_PROXY: http://cloudbeaver:8978
       CHOKIDAR_USEPOLLING: "true"
-    ports: ["${WEB_PORT:-5180}:5173"]
+    ports: ["127.0.0.1:${WEB_PORT:-5180}:5173"]
     volumes:
       - ./web:/web
       - web_node_modules:/web/node_modules
@@ -102,8 +102,8 @@ services:
       FE_SERVERS: fe1:172.28.80.10:9010
       FE_ID: 1
     ports:
-      - "8030:8030"   # web UI / HTTP
-      - "9030:9030"   # MySQL protocol
+      - "127.0.0.1:8030:8030"   # web UI / HTTP
+      - "127.0.0.1:9030:9030"   # MySQL protocol
     volumes: [dorisfe:/opt/apache-doris/fe/doris-meta]
     networks:
       default: { ipv4_address: 172.28.80.10 }
@@ -115,7 +115,7 @@ services:
     environment:
       FE_SERVERS: fe1:172.28.80.10:9010
       BE_ADDR: 172.28.80.11:9050
-    ports: ["8040:8040"]
+    ports: ["127.0.0.1:8040:8040"]
     volumes: [dorisbe:/opt/apache-doris/be/storage]
     depends_on: [doris-fe]
     networks:
@@ -128,7 +128,7 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-spadesys}
       MYSQL_DATABASE: source_app
-    ports: ["${MYSQL_PORT:-3306}:3306"]
+    ports: ["127.0.0.1:${MYSQL_PORT:-3306}:3306"]
     volumes: [mysqldata:/var/lib/mysql]
 
   # -------------------------------------------------------------- tools
@@ -143,7 +143,7 @@ services:
       CB_ADMIN_PASSWORD: ${CLOUDBEAVER_ADMIN_PASSWORD:-Spadesys1}
       CLOUDBEAVER_ROOT_URI: /cloudbeaver/
       CLOUDBEAVER_APP_GRANT_CONNECTIONS_ACCESS_TO_ANONYMOUS_TEAM: "true"
-    ports: ["${CLOUDBEAVER_PORT:-8978}:8978"]
+    ports: ["127.0.0.1:${CLOUDBEAVER_PORT:-8978}:8978"]
     volumes:
       - cloudbeaver:/opt/cloudbeaver/workspace
       - ./tools/cloudbeaver:/spadesys:ro
@@ -154,7 +154,7 @@ services:
     environment:
       JUPYTER_TOKEN: ${JUPYTER_TOKEN:-spadesys}
       <<: *api-env
-    ports: ["8888:8888"]
+    ports: ["127.0.0.1:8888:8888"]
     volumes:
       - ./notebooks:/home/jovyan/work
       - ./data:/home/jovyan/data

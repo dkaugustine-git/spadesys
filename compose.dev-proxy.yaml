@@ -1,0 +1,19 @@
+# Optional: put the web UI behind the Bridge Lane Labs shared dev proxy
+# (github.com/BridgeLaneLabs/dev-proxy, nginx-proxy on 127.0.0.1:80), so it opens at
+#   http://app.spadesys.localhost
+# Everyone else ignores this file and keeps using http://localhost:5180.
+#
+# Use it:  docker compose -f docker-compose.yml -f compose.dev-proxy.yaml up
+# or, once, add this line to your .env so plain `docker compose up` includes it
+# (Windows separates with ";", Mac/Linux with ":"):
+#   COMPOSE_FILE=docker-compose.yml;compose.dev-proxy.yaml
+services:
+  web:
+    networks: [default, dev-proxy]
+    environment:
+      VIRTUAL_HOST: app.spadesys.localhost
+      VIRTUAL_PORT: "5173"   # Vite dev server inside the container
+
+networks:
+  dev-proxy:
+    external: true

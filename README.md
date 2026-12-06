@@ -61,6 +61,8 @@ You don't need to be a developer to run Spadesys. Everything runs inside Docker,
 
 **Port already in use?** Every host port can be changed in `.env` (`POSTGRES_PORT`, `WEB_PORT`, `API_PORT`, `CLOUDBEAVER_PORT`, ...). For example, set `POSTGRES_PORT=5433` if you already run a local Postgres.
 
+All of these listen on this computer only (127.0.0.1). Using the Bridge Lane Labs [dev proxy](https://github.com/BridgeLaneLabs/dev-proxy)? `compose.dev-proxy.yaml` also serves the web UI at http://app.spadesys.localhost (instructions inside the file).
+
 ## The app
 
 Navigation runs down the left side. It shrinks to icons and becomes a bottom bar on phones.
